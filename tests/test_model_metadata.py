@@ -53,6 +53,37 @@ class TestModelMetadata(unittest.TestCase):
             split_model_identity("o4-mini-low@PGN", "reasoning"),
             ("o4-mini@PGN", "low"),
         )
+        self.assertEqual(
+            split_model_identity("inkling-2-mini-high", "reasoning"),
+            ("inkling-2-mini", "high"),
+        )
+        self.assertEqual(
+            split_model_identity("muse-glimmer-30b@q4_k_m", "reasoning"),
+            ("muse-glimmer-30b@q4_k_m", "default"),
+        )
+        self.assertEqual(
+            split_model_identity("unsloth/qwen3.8-27b@q2_k_xl", "reasoning"),
+            ("unsloth/qwen3.8-27b@q2_k_xl", "default"),
+        )
+
+    def test_new_roster_metadata_aliases(self):
+        fieldnames, rows = load_metadata_rows(METADATA_CSV)
+        models = {row["model"]: row for row in rows}
+
+        for model in (
+            "gpt-6.2-astra-high",
+            "gpt-6.2-sol-high",
+            "gemini-4-carbon-high",
+            "gemini-4-hydrogen-high",
+            "gemini-4-neon-high",
+            "inkling-2-mini-high",
+        ):
+            self.assertIn(model, models)
+
+        self.assertEqual(
+            split_model_identity("thinkingmachines/inkling-2-mini-high", "reasoning"),
+            ("thinkingmachines/inkling-2-mini", "high"),
+        )
 
     def test_generated_browser_asset_contains_all_models_and_alias(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -83,7 +114,6 @@ class TestModelMetadata(unittest.TestCase):
 
         _, rows = load_metadata_rows(METADATA_CSV)
         self.assertEqual(models, [row["model"] for row in rows])
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -603,6 +603,24 @@ const modelMetadata = {
       "pricing_known": true,
       "reasoning_level": "high"
     },
+    "gemini-4-carbon-high": {
+      "date_released": "2026-10-28",
+      "mode_family": "gemini-4-carbon",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
+    "gemini-4-hydrogen-high": {
+      "date_released": "2026-11-12",
+      "mode_family": "gemini-4-hydrogen",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
+    "gemini-4-neon-high": {
+      "date_released": "2026-11-18",
+      "mode_family": "gemini-4-neon",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
     "gemma-2-27b-it@q6_k_l": {
       "date_released": "2024-06-01",
       "mode_family": "gemma-2-27b-it@q6_k_l",
@@ -1299,6 +1317,30 @@ const modelMetadata = {
       "pricing_known": true,
       "reasoning_level": "xhigh"
     },
+    "gpt-6.2-astra-2026-11-17-high": {
+      "date_released": "2026-11-17",
+      "mode_family": "gpt-6.2-astra-2026-11-17",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
+    "gpt-6.2-astra-high": {
+      "date_released": "2026-11-01",
+      "mode_family": "gpt-6.2-astra",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
+    "gpt-6.2-sol-2026-11-17-high": {
+      "date_released": "2026-11-17",
+      "mode_family": "gpt-6.2-sol-2026-11-17",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
+    "gpt-6.2-sol-high": {
+      "date_released": "2026-11-01",
+      "mode_family": "gpt-6.2-sol",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
     "gpt-oss-120b": {
       "date_released": "2025-08-01",
       "mode_family": "gpt-oss-120b",
@@ -1470,6 +1512,12 @@ const modelMetadata = {
     "inception-mercury-3-high": {
       "date_released": "2026-10-19",
       "mode_family": "inception-mercury-3",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
+    "inkling-2-mini-high": {
+      "date_released": "2026-11-21",
+      "mode_family": "inkling-2-mini",
       "pricing_known": true,
       "reasoning_level": "high"
     },

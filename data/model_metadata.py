@@ -15,14 +15,6 @@ MODEL_METADATA_ALIASES: Dict[str, str] = {
     "claude-opus-4-5-20251101_thinking_16000": "claude-opus-4-5-thinking_16000",
 }
 
-# These rows have malformed or shifted metadata columns. Keep the model name
-# untouched and use the intended reasoning classification from the audit.
-MODEL_METADATA_OVERRIDES: Dict[str, Tuple[str, str]] = {
-    "muse-glimmer-30b@q4_k_m": ("muse-glimmer-30b@q4_k_m", "default"),
-    "unsloth/qwen3.8-27b@q2_k_xl": ("unsloth/qwen3.8-27b@q2_k_xl", "default"),
-}
-
-_QUALITATIVE_LEVELS = {"low", "medium", "high", "xhigh"}
 _EFFORT_SUFFIX = re.compile(
     r"(?P<separator>[_-])(?P<mode>adaptive-thinking|thinking)[_-]"
     r"(?P<level>low|medium|high|xhigh)(?P<config>(?:[@|].*)?)$",
@@ -83,9 +75,6 @@ def split_model_identity(model: str, reasoning_status: str = "") -> Tuple[str, s
     name = (model or "").strip()
     if not name:
         return "", "unknown"
-
-    if name in MODEL_METADATA_OVERRIDES:
-        return MODEL_METADATA_OVERRIDES[name]
 
     family = name
     level = ""
