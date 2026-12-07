@@ -5,6 +5,7 @@ import tempfile
 import shutil
 from data.get_refined_csv import (
     ALIASES,
+    _compose_model_label,
     build_refined_rows_from_logs,
     write_refined_csv,
     GameMode,
@@ -481,6 +482,20 @@ class TestDragonVsLLMRefined(unittest.TestCase):
         self.assertEqual(int(row["total_games"]), 2)
         self.assertEqual(int(row["player_wins"]), 1)
         self.assertEqual(int(row["opponent_wins"]), 1)
+
+    def test_new_roster_model_aliases(self):
+        cases = (
+            ("amazon/ergo-1.0", None, "amazon-ergo-1.0"),
+            ("gemini-4-carbon", "high", "gemini-4-carbon-high"),
+            ("gemini-4-neon", "high", "gemini-4-neon-high"),
+            ("gpt-6.2-sol-2026-11-17", "xhigh", "gpt-6.2-sol-xhigh"),
+            ("@preset/alibaba-qwen4-35b-a3b", "high", "qwen4-35b-a3b-high"),
+            ("@preset/alibaba-qwen4-35b-a3b", "xhigh", "qwen4-35b-a3b-xhigh"),
+        )
+        for base_model, effort, expected in cases:
+            with self.subTest(base_model=base_model, effort=effort):
+                raw_label = _compose_model_label(base_model, effort, None)
+                self.assertEqual(ALIASES.get(raw_label, raw_label), expected)
 
     def test_model_recovery_from_usage_stats(self):
         # Create legacy layout: lvl-3_vs_MODEL/<timestamp>/game.json

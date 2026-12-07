@@ -1,0 +1,84 @@
+{
+    "run_metadata": {
+        "metadata": {
+            "time_started_formatted": "2026.12.06_20:59",
+            "log_folder_relative": "_logs/engine_vs_llm/dragon-lvl-8/preset-alibaba-qwen4-35b-a3b-xhigh/2026-12-06-20-59-45",
+            "num_repetitions": 10,
+            "store_individual_logs": true,
+            "python_version": "3.12.3"
+        },
+        "player_types": {
+            "white_player_type": "CHESS_ENGINE_DRAGON",
+            "black_player_type": "LLM_BLACK"
+        },
+        "config": {
+            "enable_reflection": false,
+            "board_representation_mode": "UNICODE_ONLY",
+            "rotate_board_for_white": false,
+            "max_game_moves": 200,
+            "max_llm_turns": 10,
+            "max_failed_attempts": 3,
+            "throttle_delay": 1,
+            "dialog_turn_delay": 1,
+            "max_api_retries": 6,
+            "api_retry_delay": 1800,
+            "random_print_board": false,
+            "remove_text": "^.*?(?:</think>|\u25c1/think\u25b7|</reasoning>)\\s*"
+        },
+        "chess_engines": {
+            "stockfish": {
+                "path": "/opt/homebrew/bin/stockfish",
+                "reset_history": true,
+                "level": 1,
+                "time_per_move": 0.1
+            },
+            "dragon": {
+                "path": "dragon/dragon-linux",
+                "reset_history": true,
+                "level": 8,
+                "time_per_move": 0.1
+            }
+        },
+        "llm_configs": {
+            "black": {
+                "model": "@preset/alibaba-qwen4-35b-a3b",
+                "api_type": "openrouter",
+                "api_key": "REDACTED",
+                "timeout": 1800,
+                "reasoning_effort": "xhigh"
+            }
+        }
+    },
+    "total_games": 10,
+    "white_wins": 6,
+    "black_wins": 4,
+    "draws": 0,
+    "total_moves": 718,
+    "reasons": {
+        "Checkmate": 10
+    },
+    "player_white": {
+        "name": "Chess_Engine_Dragon_White",
+        "model": "",
+        "total_material": 141,
+        "wrong_moves": 0,
+        "wrong_actions": 0,
+        "reflections_used": 0,
+        "reflections_used_before_board": 0,
+        "avg_material": 14.1,
+        "std_dev_material": 14.263005760825218
+    },
+    "player_black": {
+        "name": "Player_Black",
+        "model": "@preset/alibaba-qwen4-35b-a3b",
+        "total_material": 220,
+        "wrong_moves": 3,
+        "wrong_actions": 8,
+        "reflections_used": 0,
+        "reflections_used_before_board": 0,
+        "avg_material": 22.0,
+        "std_dev_material": 8.956685895029603
+    },
+    "average_moves": 71.8,
+    "std_dev_moves": 41.943877847534424
+}

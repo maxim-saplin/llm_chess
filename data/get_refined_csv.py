@@ -190,8 +190,7 @@ FILTER_OUT_MODELS = [
     "xiaomi/mimo-v2.6-flash-high", # all games "too many errors"
     "inception-mercury-3", # no reasoning level specified
 
-    "gemini-4-carbon-high", # too few logs
-    "gemini-4-neon-high", # too few logs
+    "gemini-4-carbon-high", # too few logs, can't complete runs, to many stalls/gatweays timouts
 
     "ignore",  # models marked to be ignored via MODEL_OVERRIDES
 ]
@@ -331,8 +330,12 @@ ALIASES: dict[str, str] = {
     "gpt-6.1-terra-2026-10-26-xhigh" : "gpt-6.1-terra-xhigh",
     "gpt-6.2-astra-2026-11-17-high": "gpt-6.2-astra-high",
     "gpt-6.2-sol-2026-11-17-high": "gpt-6.2-sol-high",
+    "gpt-6.2-sol-2026-11-17-xhigh": "gpt-6.2-sol-xhigh",
 
-    # Provider-prefixed reasoning deployments
+    # Provider and preset IDs normalized to stable model names
+    "amazon/ergo-1.0": "amazon-ergo-1.0",
+    "@preset/alibaba-qwen4-35b-a3b-high": "qwen4-35b-a3b-high",
+    "@preset/alibaba-qwen4-35b-a3b-xhigh": "qwen4-35b-a3b-xhigh",
     "thinkingmachines/inkling-2-mini-high": "inkling-2-mini-high",
 
     # OpenAI GPT-4.x family (single-snapshot)

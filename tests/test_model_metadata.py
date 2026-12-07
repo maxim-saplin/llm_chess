@@ -73,6 +73,11 @@ class TestModelMetadata(unittest.TestCase):
         for model in (
             "gpt-6.2-astra-high",
             "gpt-6.2-sol-high",
+            "gpt-6.2-sol-2026-11-17-xhigh",
+            "gpt-6.2-sol-xhigh",
+            "amazon-ergo-1.0",
+            "qwen4-35b-a3b-high",
+            "qwen4-35b-a3b-xhigh",
             "gemini-4-carbon-high",
             "gemini-4-hydrogen-high",
             "gemini-4-neon-high",
@@ -80,6 +85,37 @@ class TestModelMetadata(unittest.TestCase):
         ):
             self.assertIn(model, models)
 
+        amazon_ergo = models["amazon-ergo-1.0"]
+        self.assertEqual(
+            (
+                amazon_ergo["1m_prompt"],
+                amazon_ergo["1m_completion"],
+                amazon_ergo["date_released"],
+            ),
+            ("1.00", "3.00", "2026-12-01"),
+        )
+        qwen4_high = models["qwen4-35b-a3b-high"]
+        self.assertEqual(
+            (qwen4_high["1m_prompt"], qwen4_high["1m_completion"], qwen4_high["date_released"]),
+            ("0.06", "0.36", "2026-12"),
+        )
+        qwen4_xhigh = models["qwen4-35b-a3b-xhigh"]
+        self.assertEqual(
+            (qwen4_xhigh["1m_prompt"], qwen4_xhigh["1m_completion"]),
+            ("0.06", "0.36"),
+        )
+        gpt_62_sol_xhigh_source = models["gpt-6.2-sol-2026-11-17-xhigh"]
+        self.assertEqual(gpt_62_sol_xhigh_source["date_released"], "2026-11-17")
+        gpt_62_sol_xhigh = models["gpt-6.2-sol-xhigh"]
+        self.assertEqual(
+            (gpt_62_sol_xhigh["1m_prompt"], gpt_62_sol_xhigh["1m_completion"]),
+            ("2.00", "10.00"),
+        )
+        gemini_4_carbon = models["gemini-4-carbon-high"]
+        self.assertEqual(
+            (gemini_4_carbon["1m_prompt"], gemini_4_carbon["1m_completion"]),
+            ("4.00", "20.00"),
+        )
         self.assertEqual(
             split_model_identity("thinkingmachines/inkling-2-mini-high", "reasoning"),
             ("thinkingmachines/inkling-2-mini", "high"),
@@ -98,6 +134,9 @@ class TestModelMetadata(unittest.TestCase):
             self.assertIn('"claude-opus-4-5-20251101_thinking_16000"', javascript)
             self.assertIn('"date_released": "2025-02-01"', javascript)
             self.assertIn('"date_released": "2026-08-01"', javascript)
+            self.assertIn('"amazon-ergo-1.0"', javascript)
+            self.assertIn('"gpt-6.2-sol-xhigh"', javascript)
+            self.assertIn('"qwen4-35b-a3b-xhigh"', javascript)
             self.assertIn('"pricing_known": true', javascript)
 
     def test_release_date_normalization(self):

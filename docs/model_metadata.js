@@ -21,6 +21,12 @@ const modelMetadata = {
       "pricing_known": true,
       "reasoning_level": "default"
     },
+    "amazon-ergo-1.0": {
+      "date_released": "2026-12-01",
+      "mode_family": "amazon-ergo-1.0",
+      "pricing_known": true,
+      "reasoning_level": "default"
+    },
     "amazon.nova-lite-v1": {
       "date_released": "2024-12-01",
       "mode_family": "amazon.nova-lite-v1",
@@ -1335,11 +1341,23 @@ const modelMetadata = {
       "pricing_known": true,
       "reasoning_level": "high"
     },
+    "gpt-6.2-sol-2026-11-17-xhigh": {
+      "date_released": "2026-11-17",
+      "mode_family": "gpt-6.2-sol-2026-11-17",
+      "pricing_known": true,
+      "reasoning_level": "xhigh"
+    },
     "gpt-6.2-sol-high": {
       "date_released": "2026-11-01",
       "mode_family": "gpt-6.2-sol",
       "pricing_known": true,
       "reasoning_level": "high"
+    },
+    "gpt-6.2-sol-xhigh": {
+      "date_released": "2026-11-01",
+      "mode_family": "gpt-6.2-sol",
+      "pricing_known": true,
+      "reasoning_level": "xhigh"
     },
     "gpt-oss-120b": {
       "date_released": "2025-08-01",
@@ -2156,6 +2174,18 @@ const modelMetadata = {
       "mode_family": "qwen3.8-27b@q4_k_m",
       "pricing_known": true,
       "reasoning_level": "default"
+    },
+    "qwen4-35b-a3b-high": {
+      "date_released": "2026-12-01",
+      "mode_family": "qwen4-35b-a3b",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
+    "qwen4-35b-a3b-xhigh": {
+      "date_released": "2026-12-01",
+      "mode_family": "qwen4-35b-a3b",
+      "pricing_known": true,
+      "reasoning_level": "xhigh"
     },
     "qwq-32b": {
       "date_released": "2025-03-01",
