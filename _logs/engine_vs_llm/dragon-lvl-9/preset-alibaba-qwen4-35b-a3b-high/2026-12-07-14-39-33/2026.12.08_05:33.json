@@ -1,0 +1,49 @@
+{
+    "time_started": "2026.12.08_05:33",
+    "winner": "Chess_Engine_Dragon_White",
+    "reason": "Checkmate",
+    "number_of_moves": 27,
+    "player_white": {
+        "name": "Chess_Engine_Dragon_White",
+        "wrong_moves": 0,
+        "wrong_actions": 0,
+        "reflections_used": 0,
+        "reflections_used_before_board": 0,
+        "get_board_count": 0,
+        "get_legal_moves_count": 0,
+        "make_move_count": 14,
+        "accumulated_reply_time_seconds": 0.0,
+        "model": "N/A"
+    },
+    "material_count": {
+        "white": 30,
+        "black": 25
+    },
+    "player_black": {
+        "name": "Player_Black",
+        "wrong_moves": 1,
+        "wrong_actions": 1,
+        "reflections_used": 0,
+        "reflections_used_before_board": 0,
+        "get_board_count": 13,
+        "get_legal_moves_count": 13,
+        "make_move_count": 14,
+        "accumulated_reply_time_seconds": 3383.452,
+        "model": "@preset/alibaba-qwen4-35b-a3b"
+    },
+    "usage_stats": {
+        "white": {
+            "total_cost": 0
+        },
+        "black": {
+            "total_cost": 0,
+            "qwen/qwen4-35b-a3b": {
+                "cost": 0,
+                "prompt_tokens": 13856,
+                "completion_tokens": 490644,
+                "total_tokens": 504500
+            }
+        }
+    },
+    "pgn": "[Event \"Chess Game\"]\n[Date \"2026.12.08\"]\n[White \"Player White\"]\n[Black \"Player Black\"]\n[Result \"1-0\"]\n\n1. e4 Nf6 2. Nf3 d5 3. Bb5+ Bd7 4. d4 dxe4 5. Bxd7+ Qxd7 \n6. c4 exf3 7. O-O fxg2 8. Be3 Nc6 9. Re1 Ne4 10. Bf4 Nxd4 \n11. Rxe4 O-O-O 12. b4 f5 13. Rxd4 Qe6 14. Rxd8#  1-0"
+}

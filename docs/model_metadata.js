@@ -2211,6 +2211,12 @@ const modelMetadata = {
       "pricing_known": true,
       "reasoning_level": "default"
     },
+    "subq-savant-1.4-high": {
+      "date_released": "2026-12-02",
+      "mode_family": "subq-savant-1.4",
+      "pricing_known": true,
+      "reasoning_level": "high"
+    },
     "unsloth/qwen3.8-27b@q2_k_xl": {
       "date_released": "2026-08-01",
       "mode_family": "unsloth/qwen3.8-27b@q2_k_xl",

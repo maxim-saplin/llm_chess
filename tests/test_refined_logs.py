@@ -491,6 +491,7 @@ class TestDragonVsLLMRefined(unittest.TestCase):
             ("gpt-6.2-sol-2026-11-17", "xhigh", "gpt-6.2-sol-xhigh"),
             ("@preset/alibaba-qwen4-35b-a3b", "high", "qwen4-35b-a3b-high"),
             ("@preset/alibaba-qwen4-35b-a3b", "xhigh", "qwen4-35b-a3b-xhigh"),
+            ("subq-savant-1.4", "high", "subq-savant-1.4-high"),
         )
         for base_model, effort, expected in cases:
             with self.subTest(base_model=base_model, effort=effort):

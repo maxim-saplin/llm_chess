@@ -78,6 +78,7 @@ class TestModelMetadata(unittest.TestCase):
             "amazon-ergo-1.0",
             "qwen4-35b-a3b-high",
             "qwen4-35b-a3b-xhigh",
+            "subq-savant-1.4-high",
             "gemini-4-carbon-high",
             "gemini-4-hydrogen-high",
             "gemini-4-neon-high",
@@ -103,6 +104,11 @@ class TestModelMetadata(unittest.TestCase):
         self.assertEqual(
             (qwen4_xhigh["1m_prompt"], qwen4_xhigh["1m_completion"]),
             ("0.06", "0.36"),
+        )
+        subq_savant = models["subq-savant-1.4-high"]
+        self.assertEqual(
+            (subq_savant["1m_prompt"], subq_savant["1m_completion"], subq_savant["date_released"]),
+            ("0.00", "0.00", "2026-12-02"),
         )
         gpt_62_sol_xhigh_source = models["gpt-6.2-sol-2026-11-17-xhigh"]
         self.assertEqual(gpt_62_sol_xhigh_source["date_released"], "2026-11-17")
@@ -137,6 +143,7 @@ class TestModelMetadata(unittest.TestCase):
             self.assertIn('"amazon-ergo-1.0"', javascript)
             self.assertIn('"gpt-6.2-sol-xhigh"', javascript)
             self.assertIn('"qwen4-35b-a3b-xhigh"', javascript)
+            self.assertIn('"subq-savant-1.4-high"', javascript)
             self.assertIn('"pricing_known": true', javascript)
 
     def test_release_date_normalization(self):
